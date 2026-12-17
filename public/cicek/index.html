@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDE3FB">
+<title>Senin için</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-1: #F3ECFD;
+    --bg-2: #E6D7FA;
+    --bg-3: #D9C4F6;
+    --ink: #3B1670;
+    --ink-soft: #5B2E91;
+    --accent: #6D28D9;
+    --accent-2: #8B5CF6;
+    --ring: #7C3AED;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background:
+      radial-gradient(1200px 800px at 50% 110%, var(--bg-3) 0%, transparent 60%),
+      radial-gradient(900px 600px at 10% -10%, #F8F3FF 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    color: var(--ink);
+    font-family: "Cormorant Infant", Georgia, serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .bokeh { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .bokeh span {
+    position: absolute; border-radius: 50%;
+    filter: blur(40px); opacity: .55;
+  }
+  main {
+    position: relative; z-index: 1;
+    height: 100dvh; width: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0 16px;
+  }
+  .msg {
+    position: relative; width: 100%; max-width: 720px;
+    min-height: clamp(110px, 17dvh, 170px);
+    padding-top: clamp(14px, 3.5dvh, 40px);
+    text-align: center;
+  }
+  .msg > * { position: absolute; left: 0; right: 0; margin: 0; visibility: hidden; }
+  #intro {
+    top: 50%; transform: translateY(-50%);
+    font-size: clamp(1.25rem, 3.2vw, 1.75rem); font-style: italic;
+    color: var(--ink-soft); letter-spacing: .02em;
+  }
+  #title {
+    top: clamp(10px, 2.5dvh, 30px);
+    font-family: "Great Vibes", cursive; font-weight: 400;
+    font-size: clamp(3rem, 9vw, 5.5rem); line-height: 1;
+    color: var(--ink);
+    text-shadow: 0 2px 24px rgba(255,255,255,.7);
+  }
+  #subtitle {
+    top: calc(clamp(10px, 2.5dvh, 30px) + clamp(3rem, 9vw, 5.5rem) + 4px);
+    font-size: clamp(1.05rem, 2.6vw, 1.35rem); font-weight: 500;
+    color: var(--ink-soft); line-height: 1.5; padding: 0 8px;
+  }
+  svg#stage {
+    flex: 1 1 auto; min-height: 0; width: 100%; max-width: 760px;
+    overflow: visible; display: block;
+  }
+  .fall { position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+  .fall svg { position: absolute; top: 0; left: 0; will-change: transform; }
+  #replay {
+    position: fixed; z-index: 3;
+    right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+    min-height: 44px; padding: 0 18px 0 14px;
+    display: inline-flex; align-items: center; gap: 8px;
+    font: 600 1.05rem/1 "Cormorant Infant", Georgia, serif; color: #fff;
+    background: var(--accent); border: 0; border-radius: 999px; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(91, 33, 182, .28);
+    transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    visibility: hidden;
+  }
+  #replay:hover { background: #5B21B6; transform: translateY(-1px); box-shadow: 0 10px 28px rgba(91, 33, 182, .36); }
+  #replay:active { transform: translateY(0) scale(.98); }
+  #replay:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--ring); }
+  #replay svg { width: 18px; height: 18px; }
+  /* Phones: let the bouquet go full-bleed so it fills the screen */
+  @media (max-width: 560px) {
+    svg#stage { width: 114vw; max-width: none; margin: 0 -7vw; }
+    .msg { min-height: clamp(120px, 19dvh, 170px); }
+    #replay { padding: 0 14px 0 12px; font-size: 1rem; }
+  }
+  @media (max-height: 560px) and (orientation: landscape) {
+    .msg { min-height: 96px; padding-top: 8px; }
+    #title { font-size: 2.6rem; top: 4px; }
+    #subtitle { top: 50px; font-size: 1rem; }
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="bokeh" aria-hidden="true"></div>
+  <div class="fall" aria-hidden="true"></div>
+
+  <main>
+    <div class="msg" aria-live="polite">
+      <p id="intro">Sana küçük bir şey hazırladım…</p>
+      <h1 id="title">Senin için</h1>
+      <p id="subtitle">Her bir çiçek, sana duyduğum sevgiden küçük bir parça.</p>
+    </div>
+
+    <svg id="stage" viewBox="40 140 520 650" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mor çiçeklerden oluşan, lila kağıda sarılmış ve mor kurdeleyle bağlanmış büyük bir buket">
+      <defs>
+        <linearGradient id="gPaperFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#EFE5FD"/>
+          <stop offset="1" stop-color="#C9AEF0"/>
+        </linearGradient>
+        <linearGradient id="gPaperBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FBF8FF"/>
+          <stop offset="1" stop-color="#E4D5FA"/>
+        </linearGradient>
+        <linearGradient id="gRibbon" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8B5CF6"/>
+          <stop offset="1" stop-color="#5B21B6"/>
+        </linearGradient>
+        <radialGradient id="gGlow">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse id="glow" cx="300" cy="390" rx="260" ry="240" fill="url(#gGlow)" opacity=".55"/>
+      <g id="paperBack"></g>
+      <g id="bouquet">
+        <g id="stems"></g>
+        <g id="leaves"></g>
+        <g id="flowers"></g>
+        <g id="fillers"></g>
+      </g>
+      <g id="paperFront"></g>
+      <g id="bow"></g>
+      <g id="sparkles"></g>
+    </svg>
+  </main>
+
+  <button id="replay" type="button" aria-label="Animasyonu tekrar izle">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+    Tekrar izle
+  </button>
+
+<script src="/cicek/gsap.min.js"></script>
+<script src="/cicek/DrawSVGPlugin.min.js"></script>
+<script>
+(function () {
+  gsap.registerPlugin(DrawSVGPlugin);
+
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("stage");
+  const $ = (id) => document.getElementById(id);
+  const TIE = { x: 300, y: 600 };
+  const ZOOM = "180 300 240 330";
+  const FINAL = "40 140 520 650";
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Seeded random so the bouquet looks the same every visit
+  let seed = 20261217;
+  const rnd = () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const rr = (a, b) => a + rnd() * (b - a);
+
+  function el(tag, attrs, parent) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  // ---------- Palettes (light -> dark): [outer, mid, inner, core]
+  const P = {
+    violet:   ["#A78BFA", "#8B5CF6", "#7C3AED", "#4C1D95"],
+    plum:     ["#B07CD6", "#9150BF", "#7A35A8", "#4A1766"],
+    lilac:    ["#D9CCFE", "#C4B5FD", "#A994F8", "#6D4FD1"],
+    orchid:   ["#DBA8EE", "#C680E2", "#B05FD4", "#7A2E9E"],
+    mauve:    ["#E8D2FE", "#D8B4FE", "#C08CF8", "#8346CF"],
+    deep:     ["#8E62D9", "#7442C8", "#5B2BB0", "#2E1065"],
+    lavender: ["#F1EAFF", "#E2D4FF", "#CDB8FB", "#9573E0"],
+  };
+
+  // ---------- Paper
+  const paperBack = el("path", {
+    d: "M300 640 L62 408 Q105 352 165 384 Q225 318 300 350 Q375 318 435 384 Q495 352 538 408 Z",
+    fill: "url(#gPaperBack)", stroke: "#D6C3F3", "stroke-width": 1.5, "stroke-linejoin": "round"
+  }, $("paperBack"));
+  el("path", { d: "M300 640 L165 384 M300 640 L300 350 M300 640 L435 384", stroke: "#CDB6F0", "stroke-width": 1, fill: "none", opacity: .7 }, $("paperBack"));
+
+  const pf = $("paperFront");
+  el("path", {
+    d: "M112 468 Q300 528 488 468 L326 770 Q300 784 274 770 Z",
+    fill: "url(#gPaperFront)", stroke: "#B996EA", "stroke-width": 1.5, "stroke-linejoin": "round"
+  }, pf);
+  el("path", { d: "M112 468 Q210 520 300 774 M488 468 Q390 520 300 774 M300 498 L300 774", stroke: "#8A5CC9", "stroke-opacity": .18, "stroke-width": 1.5, fill: "none" }, pf);
+  el("path", { d: "M112 468 Q300 528 488 468", stroke: "#FFFFFF", "stroke-opacity": .8, "stroke-width": 3, fill: "none", "stroke-linecap": "round" }, pf);
+
+  // ---------- Bow
+  const bow = $("bow");
+  const bowG = el("g", {}, bow);
+  el("path", { d: "M296 594 L268 668 L282 662 L290 676 L306 598 Z", fill: "#5B21B6" }, bowG);
+  el("path", { d: "M304 594 L332 668 L318 662 L310 676 L294 598 Z", fill: "#6D28D9" }, bowG);
+  el("path", { d: "M300 592 C268 556 228 566 232 590 C236 616 272 612 300 592 Z", fill: "url(#gRibbon)" }, bowG);
+  el("path", { d: "M300 592 C332 556 372 566 368 590 C364 616 328 612 300 592 Z", fill: "url(#gRibbon)" }, bowG);
+  el("path", { d: "M300 592 C280 574 254 574 250 588", stroke: "#C4B5FD", "stroke-opacity": .6, "stroke-width": 2, fill: "none", "stroke-linecap": "round" }, bowG);
+  el("path", { d: "M300 592 C320 574 346 574 350 588", stroke: "#C4B5FD", "stroke-opacity": .6, "stroke-width": 2, fill: "none", "stroke-linecap": "round" }, bowG);
+  el("rect", { x: 289, y: 581, width: 22, height: 22, rx: 7, fill: "#4C1D95" }, bowG);
+
+  // ---------- Stems
+  const stemsG = $("stems");
+  function stem(hx, hy, focal) {
+    const sx = TIE.x + (hx - 300) * 0.04;
+    const cx = 300 + (hx - 300) * 0.35, cy = (TIE.y + hy) / 2 + 20;
+    return el("path", {
+      d: `M${sx} ${TIE.y} Q${cx} ${cy} ${hx} ${hy}`,
+      stroke: focal ? "#6E9160" : ["#6E9160", "#7FA06E", "#5F8052"][Math.floor(rnd() * 3)],
+      "stroke-width": focal ? 4.5 : 3.2, fill: "none", "stroke-linecap": "round"
+    }, stemsG);
+  }
+
+  // ---------- Leaves
+  const leavesG = $("leaves");
+  function leaf(x, y, a, s, parent) {
+    const g = el("g", { transform: `translate(${x} ${y}) rotate(${a}) scale(${s})` }, parent || leavesG);
+    const inner = el("g", { class: "leaf" }, g);
+    const col = ["#6E9160", "#86A874", "#5E7D50"][Math.floor(rnd() * 3)];
+    el("path", { d: "M0 0 C-11 -10 -13 -34 0 -52 C13 -34 11 -10 0 0 Z", fill: col }, inner);
+    el("path", { d: "M0 -2 Q1 -26 0 -48", stroke: "#F3ECFD", "stroke-opacity": .35, "stroke-width": 1.2, fill: "none" }, inner);
+    return inner;
+  }
+
+  // ---------- Flower builders (each returns {node, parts, origin})
+  const flowersG = $("flowers");
+
+  function petalPath(r, w) {
+    return `M0 0 C${-w} ${-r * .15} ${-w} ${-r * .95} 0 ${-r} C${w} ${-r * .95} ${w} ${-r * .15} 0 0 Z`;
+  }
+
+  function rose(x, y, R, p) {
+    const g = el("g", { transform: `translate(${x} ${y})` }, flowersG);
+    const head = el("g", { class: "head" }, g);
+    const parts = [];
+    el("circle", { r: R * .98, fill: p[3], opacity: .22 }, head);
+    const layers = [
+      { r: R, n: 6, rot: 0, c: p[0] },
+      { r: R * .8, n: 5, rot: 32, c: p[1] },
+      { r: R * .6, n: 5, rot: 8, c: p[2] },
+      { r: R * .42, n: 4, rot: 50, c: p[2] },
+    ];
+    layers.forEach((L) => {
+      for (let i = 0; i < L.n; i++) {
+        const pg = el("g", { transform: `rotate(${L.rot + (360 / L.n) * i + rr(-6, 6)})` }, head);
+        parts.push(el("path", { d: petalPath(L.r, L.r * .72), fill: L.c, stroke: p[3], "stroke-opacity": .28, "stroke-width": 1 }, pg));
+      }
+    });
+    const k = R / 40;
+    const core = el("g", { transform: `scale(${k})` }, head);
+    el("circle", { r: 9, fill: p[3], opacity: .9 }, core);
+    parts.push(el("path", { d: "M0 0 m-2 0 a2 2 0 1 1 4 0 a5 5 0 1 1 -10 0 a8 8 0 1 1 16 0", stroke: p[0], "stroke-width": 1.6, fill: "none", "stroke-linecap": "round", opacity: .85 }, core));
+    return { head, parts, origin: "50% 50%" };
+  }
+
+  function cosmos(x, y, R, p) {
+    const g = el("g", { transform: `translate(${x} ${y})` }, flowersG);
+    const head = el("g", { class: "head" }, g);
+    const parts = [];
+    const n = 8;
+    for (let i = 0; i < n; i++) {
+      const pg = el("g", { transform: `rotate(${(360 / n) * i + rr(-5, 5)})` }, head);
+      const w = R * .34;
+      parts.push(el("path", {
+        d: `M0 0 C${-w} ${-R * .25} ${-w * 1.15} ${-R * .82} ${-w * .4} ${-R} L0 ${-R * .92} L${w * .4} ${-R} C${w * 1.15} ${-R * .82} ${w} ${-R * .25} 0 0 Z`,
+        fill: i % 2 ? p[0] : p[1], stroke: p[3], "stroke-opacity": .25, "stroke-width": 1
+      }, pg));
+    }
+    el("circle", { r: R * .3, fill: p[3] }, head);
+    for (let i = 0; i < 10; i++) {
+      const a = (Math.PI * 2 * i) / 10, d = R * rr(.08, .2);
+      el("circle", { cx: Math.cos(a) * d, cy: Math.sin(a) * d, r: R * .045, fill: "#F3E8FF" }, head);
+    }
+    return { head, parts, origin: "50% 50%" };
+  }
+
+  function hydrangea(x, y, R, p) {
+    const g = el("g", { transform: `translate(${x} ${y})` }, flowersG);
+    const head = el("g", { class: "head" }, g);
+    const parts = [];
+    el("circle", { r: R * .88, fill: p[3], opacity: .45 }, head);
+    const pts = [];
+    let tries = 0;
+    while (pts.length < 17 && tries < 600) {
+      tries++;
+      const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * R * .78;
+      const px = Math.cos(a) * d, py = Math.sin(a) * d;
+      if (pts.every((q) => Math.hypot(q[0] - px, q[1] - py) > R * .3)) pts.push([px, py]);
+    }
+    pts.sort((a, b) => a[1] - b[1]);
+    pts.forEach(([px, py], idx) => {
+      const fg = el("g", { transform: `translate(${px} ${py}) rotate(${rr(0, 90)})` }, head);
+      const fl = el("g", {}, fg);
+      const a = R * .2;
+      const col = p[idx % 3];
+      for (let i = 0; i < 4; i++) {
+        el("path", { d: `M0 0 C${-a} ${-a * .3} ${-a} ${-a * 1.4} 0 ${-a * 1.5} C${a} ${-a * 1.4} ${a} ${-a * .3} 0 0 Z`, fill: col, stroke: p[3], "stroke-opacity": .25, "stroke-width": .8, transform: `rotate(${i * 90})` }, fl);
+      }
+      el("circle", { r: a * .28, fill: p[3] }, fl);
+      parts.push(fl);
+    });
+    return { head, parts, origin: "50% 50%" };
+  }
+
+  function tulip(x, y, s, p) {
+    const a = (Math.atan2(x - TIE.x, TIE.y - y) * 180) / Math.PI;
+    const g = el("g", { transform: `translate(${x} ${y}) rotate(${a})` }, flowersG);
+    const head = el("g", { class: "head" }, g);
+    const parts = [];
+    parts.push(el("path", {
+      d: `M${-s * .55} ${-s * .2} C${-s * .62} ${-s * .9} ${-s * .38} ${-s * 1.25} ${-s * .3} ${-s * 1.32} L${-s * .1} ${-s * .98} L0 ${-s * 1.38} L${s * .1} ${-s * .98} L${s * .3} ${-s * 1.32} C${s * .38} ${-s * 1.25} ${s * .62} ${-s * .9} ${s * .55} ${-s * .2} C${s * .4} ${s * .06} ${-s * .4} ${s * .06} ${-s * .55} ${-s * .2} Z`,
+      fill: p[1], stroke: p[3], "stroke-opacity": .3, "stroke-width": 1
+    }, head));
+    parts.push(el("path", {
+      d: `M0 ${-s * .04} C${-s * .36} ${-s * .3} ${-s * .32} ${-s * 1.02} 0 ${-s * 1.36} C${s * .32} ${-s * 1.02} ${s * .36} ${-s * .3} 0 ${-s * .04} Z`,
+      fill: p[0], stroke: p[3], "stroke-opacity": .3, "stroke-width": 1
+    }, head));
+    el("path", { d: `M0 ${-s * .2} Q${-s * .05} ${-s * .7} 0 ${-s * 1.2}`, stroke: "#FFFFFF", "stroke-opacity": .35, "stroke-width": 1.4, fill: "none" }, head);
+    return { head, parts, origin: "50% 100%" };
+  }
+
+  // Lavender sprig: stem + buds along the tip
+  function sprig(x, y) {
+    const st = stem(x, y);
+    const L = st.getTotalLength();
+    const head = el("g", { class: "head" }, flowersG);
+    const parts = [];
+    const span = 95, count = 15;
+    for (let i = 0; i < count; i++) {
+      const d = L - span + (span / count) * i;
+      const pt = st.getPointAtLength(d);
+      const pt2 = st.getPointAtLength(Math.min(L, d + 1));
+      const ang = (Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180) / Math.PI;
+      const side = i % 2 ? 1 : -1;
+      const bg = el("g", { transform: `translate(${pt.x} ${pt.y}) rotate(${ang + 90 + side * 28})` }, head);
+      const size = 0.65 + (i / count) * -0.2 + 0.55;
+      parts.push(el("ellipse", { cx: 0, cy: -5 * size, rx: 3.4 * size, ry: 6 * size, fill: i % 3 ? "#8B5CF6" : "#A78BFA" }, bg));
+    }
+    return { stem: st, head, parts, origin: "50% 100%", sprig: true };
+  }
+
+  // ---------- Bouquet composition (back -> front)
+  const layout = [
+    { t: "sprig", x: 165, y: 212 }, { t: "sprig", x: 440, y: 202 },
+    { t: "sprig", x: 102, y: 298 }, { t: "sprig", x: 502, y: 288 },
+    { t: "sprig", x: 248, y: 180 }, { t: "sprig", x: 360, y: 176 },
+    { t: "tulip", x: 300, y: 228, s: 38, p: "plum" },
+    { t: "hyd", x: 175, y: 318, r: 48, p: "lilac" },
+    { t: "hyd", x: 428, y: 308, r: 48, p: "violet" },
+    { t: "cosmos", x: 240, y: 262, r: 40, p: "mauve" },
+    { t: "cosmos", x: 370, y: 254, r: 38, p: "orchid" },
+    { t: "tulip", x: 114, y: 404, s: 32, p: "orchid" },
+    { t: "tulip", x: 488, y: 398, s: 32, p: "deep" },
+    { t: "rose", x: 214, y: 370, r: 44, p: "orchid" },
+    { t: "rose", x: 390, y: 364, r: 44, p: "plum" },
+    { t: "cosmos", x: 146, y: 470, r: 33, p: "lavender" },
+    { t: "cosmos", x: 455, y: 468, r: 33, p: "lilac" },
+    { t: "hyd", x: 302, y: 300, r: 38, p: "mauve" },
+    { t: "rose", x: 240, y: 446, r: 38, p: "lilac" },
+    { t: "rose", x: 362, y: 446, r: 38, p: "mauve" },
+    { t: "rose", x: 300, y: 382, r: 54, p: "violet", focal: true },
+  ];
+
+  // Big leaves at the edges of the wrap
+  const leafSpots = [
+    [150, 474, -62, 1.6], [452, 474, 62, 1.6], [112, 436, -78, 1.3], [490, 432, 78, 1.3],
+    [196, 300, -28, 1.1], [404, 292, 28, 1.1], [270, 238, -12, 1], [330, 232, 14, 1],
+    [128, 350, -50, 1.1], [474, 344, 50, 1.1],
+  ];
+  const leaves = leafSpots.map(([x, y, a, s]) => leaf(x, y, a, s));
+
+  const flowers = [];
+  let focal = null;
+  layout.forEach((f) => {
+    if (f.t === "sprig") { flowers.push(Object.assign(sprig(f.x, f.y), f)); return; }
+    const st = stem(f.x, f.y, f.focal);
+    const make = { rose, cosmos, hyd: hydrangea, tulip }[f.t];
+    const obj = Object.assign(make(f.x, f.y, f.r || f.s, P[f.p]), f, { stem: st });
+    if (f.focal) focal = obj; else flowers.push(obj);
+  });
+  // Focal stem leaves (visible in the close-up)
+  const focalLeaves = [leaf(300, 512, -52, 1.15), leaf(300, 545, 56, 1.05)];
+  focalLeaves.forEach((l) => leavesG.appendChild(l.parentNode));
+
+  // Baby's breath fillers
+  const fillersG = $("fillers");
+  const fillerDots = [];
+  [[196, 236], [408, 230], [128, 360], [474, 354], [266, 322], [340, 316], [300, 452], [176, 418], [426, 412]].forEach(([cx, cy]) => {
+    for (let i = 0; i < 8; i++) {
+      const a = rnd() * Math.PI * 2, d = rr(0, 15);
+      fillerDots.push(el("circle", { cx: cx + Math.cos(a) * d, cy: cy + Math.sin(a) * d, r: rr(2.2, 4), fill: rnd() > .4 ? "#FDFBFF" : "#E9DDFF", stroke: "#C4B5FD", "stroke-width": .6 }, fillersG));
+    }
+  });
+
+  // Sparkles around the bouquet
+  const sparkG = $("sparkles");
+  const sparkles = [[110, 230], [500, 200], [70, 520], [535, 540], [300, 160], [190, 160], [420, 150], [540, 380], [60, 360]].map(([x, y]) => {
+    const g = el("g", { transform: `translate(${x} ${y})` }, sparkG);
+    return el("path", { d: "M0 -9 C1 -2 2 -1 9 0 C2 1 1 2 0 9 C-1 2 -2 1 -9 0 C-2 -1 -1 -2 0 -9 Z", fill: "#FFFFFF", stroke: "#A78BFA", "stroke-width": .8, opacity: 0 }, g);
+  });
+
+  // ---------- Background bokeh
+  const bokeh = document.querySelector(".bokeh");
+  const bokehCols = ["#C4B5FD", "#E9D5FF", "#DDD6FE", "#F5D0FE", "#C7B8F5", "#FFFFFF"];
+  const blobs = bokehCols.map((c, i) => {
+    const s = document.createElement("span");
+    const size = 180 + (i * 47) % 160;
+    Object.assign(s.style, { width: size + "px", height: size + "px", background: c, left: ((i * 37) % 90) + "%", top: ((i * 53) % 85) + "%" });
+    bokeh.appendChild(s);
+    return s;
+  });
+
+  // ---------- Falling petals
+  const fall = document.querySelector(".fall");
+  const petalCols = ["#8B5CF6", "#A78BFA", "#C4B5FD", "#B565D8", "#D8B4FE", "#7C3AED"];
+  function makePetals(n) {
+    const arr = [];
+    for (let i = 0; i < n; i++) {
+      const s = document.createElementNS(NS, "svg");
+      const size = 12 + Math.random() * 12;
+      s.setAttribute("viewBox", "-10 -20 20 22");
+      s.setAttribute("width", size); s.setAttribute("height", size * 1.1);
+      el("path", { d: "M0 0 C-8 -4 -9 -16 0 -19 C9 -16 8 -4 0 0 Z", fill: petalCols[i % petalCols.length], opacity: .85 }, s);
+      fall.appendChild(s);
+      arr.push(s);
+    }
+    return arr;
+  }
+
+  // ---------- Ambient loops (started once)
+  let ambientStarted = false;
+  function startAmbient() {
+    if (ambientStarted || reduce) return;
+    ambientStarted = true;
+    gsap.fromTo("#bouquet", { rotation: -1 }, { rotation: 1, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    sparkles.forEach((sp, i) => {
+      gsap.fromTo(sp, { opacity: 0, scale: .2 }, { opacity: 1, scale: 1, rotation: 45, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: -1, delay: i * .37, repeatDelay: gsap.utils.random(0.4, 1.8) });
+    });
+    const W = () => window.innerWidth, H = () => window.innerHeight;
+    makePetals(W() < 600 ? 16 : 26).forEach((p) => {
+      const loop = () => {
+        const x0 = gsap.utils.random(0, W());
+        gsap.set(p, { x: x0, y: -40, rotation: gsap.utils.random(0, 360) });
+        const dur = gsap.utils.random(7, 13);
+        gsap.to(p, { y: H() + 40, rotation: "+=" + gsap.utils.random(180, 540), duration: dur, ease: "none", onComplete: loop });
+        gsap.to(p, { x: x0 + gsap.utils.random(-120, 120), duration: dur / 2, ease: "sine.inOut", yoyo: true, repeat: 1 });
+      };
+      gsap.delayedCall(gsap.utils.random(0, 8), loop);
+    });
+  }
+
+  blobs.forEach((b, i) => {
+    if (reduce) return;
+    gsap.to(b, { x: "random(-80, 80)", y: "random(-60, 60)", duration: "random(8, 14)", ease: "sine.inOut", yoyo: true, repeat: -1, delay: i * .4 });
+  });
+
+  // ---------- Main timeline
+  const others = flowers.filter((f) => !f.focal);
+  others.sort((a, b) => Math.hypot(a.x - 300, a.y - 382) - Math.hypot(b.x - 300, b.y - 382));
+  const otherStems = others.map((f) => f.stem);
+
+  // Pin every pivot BEFORE any tween touches it (avoids smoothOrigin offsets)
+  gsap.set(fillerDots, { transformOrigin: "50% 50%" });
+  gsap.set("#paperBack", { svgOrigin: "300 640" });
+  gsap.set(bowG, { svgOrigin: "300 592" });
+  gsap.set("#bouquet", { svgOrigin: `${TIE.x} ${TIE.y}` });
+
+  const tl = gsap.timeline({ paused: true, onComplete: startAmbient });
+
+  tl.set(svg, { attr: { viewBox: ZOOM } }, 0)
+    .set(["#title", "#subtitle", "#replay"], { autoAlpha: 0 }, 0)
+    .set("#glow", { opacity: 0 }, 0)
+    .fromTo("#intro", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 1, ease: "power2.out" }, 0.2)
+    // 1) A single stem grows from a seed
+    .fromTo(focal.stem, { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.7, ease: "power2.inOut" }, 0.6)
+    .fromTo(focalLeaves, { scale: 0 }, { scale: 1, duration: .8, ease: "back.out(2)", stagger: .22 }, 1.4)
+    // 2) ...and blooms into the first rose
+    .fromTo(focal.head, { scale: 0, rotation: -70 }, { scale: 1, rotation: 0, duration: 1.5, ease: "back.out(1.3)" }, 2.1)
+    .fromTo(focal.parts, { scale: 0 }, { scale: 1, duration: .7, ease: "back.out(1.8)", stagger: .03 }, 2.15)
+    .to("#intro", { autoAlpha: 0, y: -10, duration: .6, ease: "power2.in" }, 3.6)
+    // 3) Pull back - the bouquet appears around it
+    .to(svg, { attr: { viewBox: FINAL }, duration: 2.4, ease: "power3.inOut" }, 3.7)
+    .to("#glow", { opacity: .55, duration: 2 }, 3.9)
+    .fromTo(otherStems, { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.3, ease: "power2.out", stagger: .06 }, 3.9)
+    .fromTo(leaves, { scale: 0 }, { scale: 1, duration: .9, ease: "back.out(1.7)", stagger: .07 }, 4.7);
+
+  others.forEach((f, i) => {
+    const at = 4.9 + i * .11;
+    if (f.sprig) {
+      tl.fromTo(f.parts, { scale: 0 }, { scale: 1, duration: .4, ease: "back.out(2)", stagger: .03 }, at);
+    } else {
+      tl.fromTo(f.head, { scale: 0, rotation: f.t === "tulip" ? 0 : -60 }, { scale: 1, rotation: 0, duration: 1.1, ease: "back.out(1.5)" }, at)
+        .fromTo(f.parts, { scale: 0 }, { scale: 1, duration: .55, ease: "back.out(1.8)", stagger: .025 }, at + .05);
+    }
+  });
+
+  tl.fromTo(fillerDots, { scale: 0 }, { scale: 1, duration: .35, ease: "back.out(3)", stagger: { each: .008, from: "random" } }, 6.8)
+    // 4) Wrapped in lilac paper and tied with a ribbon
+    .fromTo("#paperBack", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 1.1, ease: "power3.out" }, 6.4)
+    .fromTo("#paperFront", { y: 220, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: "power3.out" }, 6.7)
+    .fromTo(bowG, { scale: 0, rotation: -25 }, { scale: 1, rotation: 0, duration: 1.3, ease: "elastic.out(1, .45)" }, 7.6)
+    // 5) The message
+    .fromTo("#title", { autoAlpha: 0, y: 16, letterSpacing: "0.12em" }, { autoAlpha: 1, y: 0, letterSpacing: "0em", duration: 1.6, ease: "power3.out" }, 8.0)
+    .fromTo("#subtitle", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: "power2.out" }, 8.6)
+    .fromTo("#replay", { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: .6, ease: "power2.out" }, 9.3)
+    .add(startAmbient, 8.2);
+
+  const seekTo = parseFloat(new URLSearchParams(location.search).get("t"));
+  if (!isNaN(seekTo)) {
+    // Preview a moment of the animation, e.g. /cicek?t=4
+    tl.seek(seekTo).pause();
+  } else if (reduce) {
+    tl.progress(1);
+  } else {
+    // Wait briefly for the script font, but never block the animation on it
+    let started = false;
+    const go = () => { if (!started) { started = true; tl.play(0); } };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    setTimeout(go, 1200);
+  }
+
+  $("replay").addEventListener("click", () => tl.restart());
+})();
+</script>
+</body>
+</html>

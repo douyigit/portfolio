@@ -15,6 +15,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip API routes, Next internals, metadata files and anything with a file extension.
-  matcher: ["/((?!api|_next|sitemap.xml|robots.txt|opengraph-image|icon|.*\\..*).*)"],
+  // Skip API routes, the standalone /cicek page, Next internals, metadata files and anything with a file extension.
+  matcher: ["/((?!api|_next|cicek|sitemap.xml|robots.txt|opengraph-image|icon|.*\\..*).*)"],
 };
